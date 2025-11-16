@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Final – Redes de Datos 1</title>
+
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #dff1ff, #b6dbff);
+        margin: 0;
+        padding: 0;
+        color: #000;
+        overflow-x: hidden;
+    }
+
+    /* Figuras decorativas */
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.35;
+        filter: blur(3px);
+        animation: float 6s infinite ease-in-out;
+    }
+    .shape1 { width: 180px; height: 180px; background: #9fd3ff; top: -40px; left: -30px; }
+    .shape2 { width: 250px; height: 250px; background: #c3e3ff; bottom: -60px; right: -40px; animation-delay: 2s; }
+    .shape3 { width: 120px; height: 120px; background: #7fc4ff; bottom: 30%; left: -50px; animation-delay: 1s; }
+
+    @keyframes float {
+        0% {transform: translateY(0px);} 
+        50% {transform: translateY(25px);} 
+        100% {transform: translateY(0px);} 
+    }
+
+    header {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(6px);
+        padding: 30px;
+        text-align: center;
+        border-bottom: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    header h1 { margin: 0; font-size: 48px; font-weight: bold; margin-bottom: 15px; }
+    header h2 { margin: 0; font-size: 28px; opacity: 0.8; }
+
+    .btn-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        margin-top: 60px;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .btn {
+        padding: 25px 50px;
+        background: #85c5ff;
+        color: #000;
+        font-size: 24px;
+        font-weight: bold;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.35s;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        text-decoration: none;
+        width: 100%;
+    }
+
+    .btn:hover {
+        background: #5bb1ff;
+        transform: scale(1.08) translateY(-8px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    .btn-back {
+        padding: 12px 25px;
+        background: #85c5ff;
+        color: #000;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.35s;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        display: inline-block;
+        width: auto;
+    }
+
+    .btn-back:hover {
+        background: #5bb1ff;
+        transform: scale(1.05) translateY(-3px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+
+    .mode-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 10px 15px;
+        font-size: 18px;
+        background: #5bb1ff;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    /* Estilos para la sección de Skills */
+    .seccion {
+        display: none;
+        animation: fade 0.5s;
+    }
+
+    @keyframes fade {
+        from {opacity: 0;} to {opacity: 1;}
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        margin: 20px auto;
+        max-width: 750px;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        border: 1px solid #e0e0e0;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+        text-align: center;
+        font-size: 26px;
+    }
+
+    .menu {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 30px 0;
+    }
+
+    .menu button {
+        padding: 12px 25px;
+        background: #85c5ff;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 17px;
+        transition: 0.3s;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    .menu button:hover {
+        background: #5bb1ff;
+        transform: translateY(-3px) scale(1.05);
+    }
+
+    .slide-up {animation: slideUp 0.6s ease;} 
+    @keyframes slideUp {
+        from{transform:translateY(40px); opacity:0;} 
+        to{transform:translateY(0); opacity:1;}
+    }
+
+    .zoom-in {animation: zoomIn 0.6s ease;} 
+    @keyframes zoomIn {
+        from{transform:scale(0.8); opacity:0;} 
+        to{transform:scale(1); opacity:1;}
+    }
+
+    footer {
+        text-align:center; 
+        padding:20px; 
+        background:rgba(255,255,255,0.5); 
+        backdrop-filter:blur(4px); 
+        margin-top:40px;
+    }
+
+    footer p {
+        margin:0;
+    }
+
+    /* Estilos para la calculadora */
+    .calc-form {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+        margin-bottom: 25px;
+        max-width: 750px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .calc-form label {
+        display: inline-block;
+        width: 120px;
+        font-weight: bold;
+    }
+
+    .calc-form input {
+        width: 200px;
+        padding: 7px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+        border: 1px solid #bbb;
+    }
+
+    .calc-form button {
+        padding: 18px 35px;
+        background: #85c5ff;
+        color: #000;
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        border-radius: 18px;
+        cursor: pointer;
+        transition: 0.35s;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        width: 100%;
+    }
+
+    .calc-form button:hover {
+        background: #5bb1ff;
+        transform: scale(1.05) translateY(-3px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+
+    .binary span {
+        font-family: monospace;
+        display: inline-block;
+        width: 12px;
+        text-align: center;
+    }
+
+    .red { color: #e74c3c; font-weight: bold; }
+    .host { color: #2ecc71; font-weight: bold; }
+
+    .octet-space { margin-right: 10px; }
+
+    .error {
+        background: #ffdddd;
+        padding: 12px;
+        border-left: 5px solid #e74c3c;
+        margin-bottom: 20px;
+        border-radius: 6px;
+    }
+
+    .info-box {
+        background: #eaf6ff;
+        padding: 12px;
+        border-left: 5px solid #3498db;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        max-width: 750px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Dark Mode */
+    .dark { background:#1a1a1a; color:white; }
+    .dark header { background:rgba(40,40,40,0.6); }
+    .dark .btn { background:#444; color:white; }
+    .dark .btn:hover { background:#666; }
+    .dark .card {background:#2b2b2b; border-color:#444;}
+    .dark footer {background:rgba(40,40,40,0.5);}
+    .dark .menu button {background:#444; color:white;}
+    .dark .menu button:hover {background:#666;}
+    .dark .calc-form {background:#2b2b2b; border-color:#444;}
+    .dark .info-box {background:#2d4a5a; border-left-color:#5dade2;}
+  </style>
+</head>
+<body>
+
+<!-- Figuras decorativas -->
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+
+<!-- Botón modo oscuro -->
+<button class="mode-btn" id="darkToggle">🌙</button>
+
+<!-- PANTALLA PRINCIPAL -->
+<div id="home">
+    <header>
+        <h1>Proyecto Final</h1>
+        <h2>Redes de Datos 1</h2>
+        <div class="btn-container">
+            <button class="btn" onclick="mostrarSkills()">👩‍💻 Skills / Habilidades</button>
+            <button class="btn" onclick="mostrar('calc')">🧮 Calculadora IPv4</button>
+        </div>
+    </header>
+</div>
+
+<!-- SECCIÓN SKILLS CON HOJA DE VIDA COMPLETA -->
+<div id="skills" class="seccion" style="padding:40px;">
+    <div style="text-align:center;">
+        <div style="font-size:90px;">👩🏻</div>
+        <h1>Hoja de Vida - Valentina Guerrero</h1>
+        <button class="btn-back" onclick="volverHome()" style="margin:20px 0;">← Volver al Inicio</button>
+    </div>
+
+    <div class="menu">
+        <button onclick="mostrarSubseccion('info')">👤 Información</button>
+        <button onclick="mostrarSubseccion('habilidades')">⭐ Habilidades</button>
+        <button onclick="mostrarSubseccion('extra')">✨ Sobre Mí</button>
+    </div>
+
+    <div id="info" class="subseccion">
+        <div class="card slide-up">
+            <h2>👤 Información Personal</h2>
+            <p><strong>Nombre:</strong> Valentina Guerrero</p>
+            <p><strong>Edad:</strong> 20 años</p>
+            <p><strong>Nacionalidad:</strong> Colombiana</p>
+            <p><strong>Ciudad de Nacimiento:</strong> Bogotá</p>
+            <p><strong>Características:</strong> Responsable, tolerante, respetuosa, trabajo en grupo.</p>
+        </div>
+    </div>
+
+    <div id="habilidades" class="subseccion" style="display:none;">
+        <div class="card zoom-in">
+            <h2>💻 Habilidades Duras</h2>
+            <ul>
+                <li>Inglés básico.</li>
+                <li>Diseño y ofimática.</li>
+                <li>Análisis de datos.</li>
+                <li>Edición de video y diseño gráfico.</li>
+            </ul>
+        </div>
+
+        <div class="card zoom-in">
+            <h2>🤝 Habilidades Blandas</h2>
+            <ul>
+                <li>Comunicación efectiva.</li>
+                <li>Trabajo en equipo.</li>
+                <li>Resolución de problemas.</li>
+                <li>Liderazgo.</li>
+                <li>Pensamiento crítico.</li>
+                <li>Adaptabilidad.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="extra" class="subseccion" style="display:none;">
+        <div class="card slide-up">
+            <h2>✨ Más Sobre Mí</h2>
+            <p>Soy estudiante de Ingeniería de Sistemas apasionada por la tecnología, la innovación y el diseño digital.</p>
+            <p><strong>Intereses:</strong> Desarrollo web, bases de datos, diseño.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>✨ Diseñado por Valentina Guerrero — 2025 ✨</p>
+    </footer>
+</div>
+
+<!-- SECCIÓN CALCULADORA IPV4 -->
+<div id="calc" class="seccion" style="padding:40px;">
+    <div style="text-align:center;">
+        <h1>🧮 Calculadora IPv4</h1>
+        <button class="btn-back" onclick="volverHome()" style="margin:20px 0;">← Volver al Inicio</button>
+    </div>
+
+    <div class="info-box">
+        <b>Nota:</b> En la porción binaria, <span class="red">rojo = red</span> y 
+        <span class="host">verde = host</span>.
+    </div>
+
+    <div class="calc-form">
+        <label>IP:</label>
+        <input type="text" id="ip" placeholder="192.168.1.10"><br>
+
+        <label>Máscara:</label>
+        <input type="text" id="mask" placeholder="255.255.255.0"><br><br>
+
+        <button onclick="calcularIP()">Calcular</button>
+    </div>
+
+    <div id="result" style="max-width: 750px; margin: 0 auto;"></div>
+
+    <footer style="margin-top: 40px;">
+        <p>✨ Diseñado por Valentina Guerrero — 2025 ✨</p>
+    </footer>
+</div>
+
+<script>
+// ==================== CLASE CALCULADORA IPv4 ====================
+class IPCalculator {
+    constructor(ip, mask) {
+        this.ip = ip;
+        this.mask = mask;
+    }
+
+    validateIP(ip) {
+        const octets = ip.split(".");
+        if (octets.length !== 4) return false;
+        return octets.every(o => Number(o) >= 0 && Number(o) <= 255 && /^\d+$/.test(o));
+    }
+
+    validateMask(mask) {
+        if (!this.validateIP(mask)) return false;
+        const bits = mask.split(".").map(o => Number(o).toString(2).padStart(8, "0")).join("");
+        return /^1*0*$/.test(bits);
+    }
+
+    ipToLong(ip) {
+        return ip.split('.').reduce((acc, o) => (acc << 8) + Number(o), 0) >>> 0;
+    }
+
+    longToIp(long) {
+        return [
+            (long >>> 24) & 255,
+            (long >>> 16) & 255,
+            (long >>> 8) & 255,
+            long & 255
+        ].join('.');
+    }
+
+    bitwiseAnd(a, b) { return a & b; }
+    bitwiseOr(a, b) { return (a | b) >>> 0; }
+    bitwiseNot(a) { return (~a) >>> 0; }
+
+    countMaskBits(mask) {
+        return mask.split(".").map(o => Number(o).toString(2).padStart(8, "0")).join("").split("").filter(b => b === "1").length;
+    }
+
+    toBinaryString(ip) {
+        return ip.split(".").map(o => Number(o).toString(2).padStart(8, "0")).join("");
+    }
+
+    highlightBinary(binaryStr, maskBits) {
+        let html = "";
+        for (let i = 0; i < 32; i++) {
+            html += `<span class="${i < maskBits ? "red" : "host"}">${binaryStr[i]}</span>`;
+            if ((i + 1) % 8 === 0) html += `<span class="octet-space"></span>`;
+        }
+        return html;
+    }
+
+    ipClass(ip) {
+        const first = parseInt(ip.split(".")[0]);
+        if (first >= 1 && first <= 126) return "Clase A";
+        if (first === 127) return "Reservada (Loopback)";
+        if (first >= 128 && first <= 191) return "Clase B";
+        if (first >= 192 && first <= 223) return "Clase C";
+        if (first >= 224 && first <= 239) return "Clase D (Multicast)";
+        if (first >= 240 && first <= 255) return "Clase E (Experimental)";
+        return "Desconocida";
+    }
+
+    ipType(ip) {
+        const o = ip.split(".").map(Number);
+        if (o[0] === 10) return "Privada";
+        if (o[0] === 172 && o[1] >= 16 && o[1] <= 31) return "Privada";
+        if (o[0] === 192 && o[1] === 168) return "Privada";
+        return "Pública";
+    }
+
+    calculate() {
+        const ipLong = this.ipToLong(this.ip);
+        const maskLong = this.ipToLong(this.mask);
+        const network = this.bitwiseAnd(ipLong, maskLong);
+        const broadcast = this.bitwiseOr(network, this.bitwiseNot(maskLong));
+        const maskBits = this.countMaskBits(this.mask);
+        const hostBits = 32 - maskBits;
+        const usable = hostBits > 1 ? Math.pow(2, hostBits) - 2 : 0;
+
+        return {
+            network: this.longToIp(network),
+            broadcast: this.longToIp(broadcast),
+            hosts: usable,
+            range: usable > 0 ? `${this.longToIp(network + 1)} - ${this.longToIp(broadcast - 1)}` : "No aplica",
+            maskBits,
+            class: this.ipClass(this.ip),
+            type: this.ipType(this.ip)
+        };
+    }
+}
+
+// ==================== FUNCIÓN CALCULAR ====================
+function calcularIP() {
+    const ip = document.getElementById("ip").value.trim();
+    const mask = document.getElementById("mask").value.trim();
+    const resultDiv = document.getElementById("result");
+
+    const calc = new IPCalculator(ip, mask);
+
+    if (!calc.validateIP(ip)) {
+        resultDiv.innerHTML = `<div class="error">❌ La IP ingresada es inválida.</div>`;
+        return;
+    }
+
+    if (!calc.validateMask(mask)) {
+        resultDiv.innerHTML = `<div class="error">❌ La máscara es inválida o no es continua.</div>`;
+        return;
+    }
+
+    const res = calc.calculate();
+    const binIP = calc.toBinaryString(ip);
+    const binMask = calc.toBinaryString(mask);
+
+    resultDiv.innerHTML = `
+        <div class="card">
+            <h2>Resultados:</h2>
+            <b>IP de Red:</b> ${res.network}<br>
+            <b>IP de Broadcast:</b> ${res.broadcast}<br>
+            <b>Hosts útiles:</b> ${res.hosts}<br>
+            <b>Rango útil:</b> ${res.range}<br>
+            <b>Máscara en bits:</b> /${res.maskBits}<br>
+            <b>Clase de IP:</b> ${res.class}<br>
+            <b>Tipo de IP:</b> ${res.type}<br><br>
+
+            <h3>Porciones en binario:</h3>
+
+            <b>IP ingresada:</b><br>
+            <div class="binary">${calc.highlightBinary(binIP, res.maskBits)}</div><br>
+
+            <b>Máscara ingresada:</b><br>
+            <div class="binary">${calc.highlightBinary(binMask, res.maskBits)}</div>
+        </div>
+    `;
+}
+
+// ==================== FUNCIONES DE NAVEGACIÓN ====================
+function mostrar(id){
+    document.getElementById('home').style.display = 'none';
+    document.querySelectorAll('.seccion').forEach(s => s.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+
+function mostrarSkills(){
+    document.getElementById('home').style.display = 'none';
+    document.querySelectorAll('.seccion').forEach(s => s.style.display = 'none');
+    document.getElementById('skills').style.display = 'block';
+    mostrarSubseccion('info');
+}
+
+function mostrarSubseccion(id){
+    document.querySelectorAll('.subseccion').forEach(s => s.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+
+function volverHome(){
+    document.getElementById('home').style.display = 'block';
+    document.querySelectorAll('.seccion').forEach(s => s.style.display = 'none');
+}
+
+// Dark Mode
+const toggle = document.getElementById('darkToggle');
+toggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    toggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+});
+</script>
+
+</body>
+</html>
